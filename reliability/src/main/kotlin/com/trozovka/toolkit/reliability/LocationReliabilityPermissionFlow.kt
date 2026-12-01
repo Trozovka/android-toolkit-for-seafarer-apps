@@ -17,6 +17,10 @@ class LocationReliabilityPermissionFlow(
     private val activity: ComponentActivity,
     private val onReady: () -> Unit,
     private val onDenied: () -> Unit = {},
+    /** Shown once before Android's own "Allow all the time" page, so the user knows what to choose there. */
+    private val backgroundExplanation: String =
+        "One more step. On the next page choose \"Allow all the time\".\n\n" +
+            "This keeps the app working with the screen off and after the phone restarts.",
 ) {
     private var pending = false
 
@@ -83,7 +87,14 @@ class LocationReliabilityPermissionFlow(
         ) == PackageManager.PERMISSION_GRANTED
 
         if (!backgroundGranted) {
-            requestBackgroundLocation.launch(Manifest.permission.ACCESS_BACKGROUND_LOCATION)
+            // Android opens a settings page here with no explanation of its own.
+            android.app.AlertDialog.Builder(activity)
+                .setMessage(backgroundExplanation)
+                .setCancelable(false)
+                .setPositiveButton("Continue") { _, _ ->
+                    requestBackgroundLocation.launch(Manifest.permission.ACCESS_BACKGROUND_LOCATION)
+                }
+                .show()
         } else {
             requestBatteryOptimizationExemptionIfNeeded()
         }
