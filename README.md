@@ -4,9 +4,21 @@ Two small, independent Android library modules, shared across John Winsome Munar
 apps ([GPS Server for OpenCPN](https://github.com/Trozovka/gps-server-for-opencpn-free), PocketVDR, and
 whatever comes next) so the same two patterns aren't hand-rolled or copy-pasted per project.
 
-Developed by **[Trozovka](https://github.com/Trozovka) (John Winsome Munar)**.
+Developed by **John Winsome Munar**, Master Mariner ([github.com/Trozovka](https://github.com/Trozovka)).
 
-## `:reliability`
+---
+
+## For seafarers
+
+You do not need to download this. It is not an app. It is a set of parts used inside my Android apps: the part that keeps an app running when the phone screen is off, and the part that checks a Pro licence without internet. If you use GPS Server for OpenCPN or PocketVDR, this is already inside them.
+
+---
+
+## For developers
+
+The two modules are described below. Each can be used on its own.
+
+### `:reliability`
 
 The permission/service pattern needed by any Android app that has to keep doing real work with
 the screen off and Doze active:
@@ -27,7 +39,7 @@ Ships its own `AndroidManifest.xml` declaring the permissions it uses (`ACCESS_F
 `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`) -- these merge automatically into any app that depends on
 this module.
 
-## `:licensing`
+### `:licensing`
 
 The Gumroad one-time-purchase license pattern: verify a key against Gumroad's API **at most
 once**, then trust it forever after with zero further network calls, so a Pro app built on this
@@ -44,7 +56,7 @@ keeps working indefinitely offline once activated.
 
 Ships its own `AndroidManifest.xml` declaring `INTERNET` and `ACCESS_NETWORK_STATE`.
 
-## Using this from another repo
+### Using this from another repo
 
 Both current consumers (public and private) include this repo as a **git submodule** and resolve
 the modules by path in `settings.gradle.kts`, e.g.:
@@ -59,7 +71,7 @@ project(":licensing").projectDir = file("trozovka-android-toolkit/licensing")
 Bugfixes and improvements to either module go into this repo and get pulled into consumers via
 `git submodule update --remote` -- never patched separately in a consumer's own copy.
 
-## Where this pattern came from
+### Where this pattern came from
 
 Both modules were extracted from the [GPS Server for OpenCPN](https://github.com/Trozovka/gps-server-for-opencpn-free)
 project after the second app (PocketVDR) needed the identical foreground-service and Gumroad
