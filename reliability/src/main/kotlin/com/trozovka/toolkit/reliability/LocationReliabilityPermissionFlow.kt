@@ -22,8 +22,14 @@ class LocationReliabilityPermissionFlow(
 
     private val requestForegroundPermissions = activity.registerForActivityResult(
         ActivityResultContracts.RequestMultiplePermissions(),
-    ) { results ->
-        if (results[Manifest.permission.ACCESS_FINE_LOCATION] == true) {
+    ) { _ ->
+        // Ask the system what is granted NOW. The result map only lists what was requested this
+        // time: when location was already granted and only notifications were asked for, the map
+        // has no location entry, and reading it wrongly reported "location denied".
+        // Refusing notifications never blocks the service: only precise location is required.
+        val fineGranted = ContextCompat.checkSelfPermission(activity, Manifest.permission.ACCESS_FINE_LOCATION) ==
+            PackageManager.PERMISSION_GRANTED
+        if (fineGranted) {
             requestBackgroundLocationIfNeeded()
         } else {
             pending = false
