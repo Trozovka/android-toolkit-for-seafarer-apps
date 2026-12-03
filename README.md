@@ -4,7 +4,7 @@ Two small, independent Android library modules, shared across John Winsome Munar
 apps ([GPS Server for OpenCPN](https://github.com/Trozovka/gps-server-for-opencpn-free), PocketVDR, and
 whatever comes next) so the same two patterns aren't hand-rolled or copy-pasted per project.
 
-Developed by **John Winsome Munar**, Master Mariner ([github.com/Trozovka](https://github.com/Trozovka)).
+Developed by **John Winsome Munar**, Master Mariner ([captainmunar.com](https://captainmunar.com) · [GitHub](https://github.com/Trozovka)).
 
 ---
 
