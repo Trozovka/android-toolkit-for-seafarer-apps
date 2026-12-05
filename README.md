@@ -1,8 +1,8 @@
 # Android Toolkit for seafarer apps
 
-Two small, independent Android library modules, shared across John Winsome Munar's offline-first Android
+A small Android library module, shared across John Winsome Munar's offline-first Android
 apps ([GPS Server for OpenCPN](https://github.com/Trozovka/gps-server-for-opencpn-free), PocketVDR, and
-whatever comes next) so the same two patterns aren't hand-rolled or copy-pasted per project.
+whatever comes next) so the same pattern is not written again in each project.
 
 Developed by **John Winsome Munar**, Master Mariner ([captainmunar.com](https://captainmunar.com) · [GitHub](https://github.com/Trozovka)).
 
@@ -10,13 +10,13 @@ Developed by **John Winsome Munar**, Master Mariner ([captainmunar.com](https://
 
 ## For seafarers
 
-You do not need to download this. It is not an app. It is a set of parts used inside my Android apps: the part that keeps an app running when the phone screen is off, and the part that checks a Pro licence without internet. If you use GPS Server for OpenCPN or PocketVDR, this is already inside them.
+You do not need to download this. It is not an app. It is a set of parts used inside my Android apps: the part that keeps an app running when the phone screen is off. If you use GPS Server for OpenCPN or PocketVDR, this is already inside them.
 
 ---
 
 ## For developers
 
-The two modules are described below. Each can be used on its own.
+The module is described below.
 
 ### `:reliability`
 
@@ -39,47 +39,31 @@ Ships its own `AndroidManifest.xml` declaring the permissions it uses (`ACCESS_F
 `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`) -- these merge automatically into any app that depends on
 this module.
 
-### `:licensing`
-
-The Gumroad one-time-purchase license pattern: verify a key against Gumroad's API **at most
-once**, then trust it forever after with zero further network calls, so a Pro app built on this
-keeps working indefinitely offline once activated.
-
-- `GumroadLicenseVerifier` -- calls `api.gumroad.com/v2/licenses/verify` directly (blocking I/O,
-  call it from `Dispatchers.IO`).
-- `GumroadVerifyOnceStore` -- SharedPreferences-backed cache of the license key, the
-  already-verified key, and a human-readable last-check message. Give each consuming app its own
-  `prefsName` to avoid collisions.
-- `GumroadEntitlementChecker` -- ties the two together: bypass-code check first (for your own
-  on-device testing, never shipped as a hardcoded value), then "was this exact key already
-  verified," and only then an actual network call, caching the result permanently on success.
-
-Ships its own `AndroidManifest.xml` declaring `INTERNET` and `ACCESS_NETWORK_STATE`.
-
 ### Using this from another repo
 
-Both current consumers (public and private) include this repo as a **git submodule** and resolve
-the modules by path in `settings.gradle.kts`, e.g.:
+The apps include this repo as a **git submodule** and resolve
+the module by path in `settings.gradle.kts`, e.g.:
 
 ```kotlin
 include(":reliability")
 project(":reliability").projectDir = file("trozovka-android-toolkit/reliability")
-include(":licensing")
-project(":licensing").projectDir = file("trozovka-android-toolkit/licensing")
 ```
 
-Bugfixes and improvements to either module go into this repo and get pulled into consumers via
+Bugfixes and improvements go into this repo and get pulled into consumers via
 `git submodule update --remote` -- never patched separately in a consumer's own copy.
 
 ### Where this pattern came from
 
-Both modules were extracted from the [GPS Server for OpenCPN](https://github.com/Trozovka/gps-server-for-opencpn-free)
-project after the second app (PocketVDR) needed the identical foreground-service and Gumroad
-licensing logic -- rather than copy-pasting a second, separately-maintained version of either.
+The module was taken out of the [GPS Server for OpenCPN](https://github.com/Trozovka/gps-server-for-opencpn-free)
+project after the second app (PocketVDR) needed the same foreground-service logic, so there is one copy to maintain.
 
-## License
+## Licence
 
-MIT -- see [LICENSE](LICENSE) for the full text.
+GNU General Public License, version 3. See [LICENSE](LICENSE) for the full text.
 
-Copyright (c) 2026 John Winsome Munar. Original Author: John Winsome Munar. All derivative works must retain the
-[NOTICE](NOTICE) file's attribution. Not a fork of, or derived from, any other project's source.
+Copyright (c) 2026 John Winsome Munar. Not a fork of, or derived from, any other project's source.
+
+In plain words: you may read, build, change and share this code. If you pass on or publish a changed version,
+or an app built with it, you must publish your source code under the same licence and keep the copyright notice.
+
+Versions before 6 December 2026 were under the MIT licence, and those copies stay under it.

@@ -14,4 +14,3 @@ dependencyResolutionManagement {
 
 rootProject.name = "trozovka-android-toolkit"
 include(":reliability")
-include(":licensing")
