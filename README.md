@@ -1,7 +1,7 @@
 # Android Toolkit for seafarer apps
 
 A small Android library module, shared across John Winsome Munar's offline-first Android
-apps ([GPS Server for OpenCPN](https://github.com/Trozovka/gps-server-for-opencpn-free), PocketVDR, and
+apps ([GPS Server for OpenCPN](https://github.com/Trozovka/gps-server-for-opencpn), PocketVDR, and
 whatever comes next) so the same pattern is not written again in each project.
 
 Developed by **John Winsome Munar**, Master Mariner ([captainmunar.com](https://captainmunar.com) · [GitHub](https://github.com/Trozovka)).
@@ -54,7 +54,7 @@ Bugfixes and improvements go into this repo and get pulled into consumers via
 
 ### Where this pattern came from
 
-The module was taken out of the [GPS Server for OpenCPN](https://github.com/Trozovka/gps-server-for-opencpn-free)
+The module was taken out of the [GPS Server for OpenCPN](https://github.com/Trozovka/gps-server-for-opencpn)
 project after the second app (PocketVDR) needed the same foreground-service logic, so there is one copy to maintain.
 
 ## Licence
